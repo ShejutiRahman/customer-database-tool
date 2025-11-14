@@ -1,7 +1,14 @@
+# ----------------------------
+# Customer Database Tool
+# Simple CRUD operations using CSV
+# Created as part of data career practice
+# ----------------------------
+
 import csv
 
 FILENAME = "customers.csv"
 
+# Load customer records from CSV file into a list of dictionaries
 
 def load_customers():
     customers = []
@@ -17,6 +24,7 @@ def load_customers():
             writer.writeheader()
     return customers
 
+# Save the current customer list back into the CSV file
 
 def save_customers(customers):
     with open(FILENAME, "w", newline="", encoding="utf-8") as f:
@@ -26,6 +34,7 @@ def save_customers(customers):
         for c in customers:
             writer.writerow(c)
 
+# Display all customers in a clean, readable format
 
 def list_customers(customers):
     if not customers:
@@ -36,6 +45,7 @@ def list_customers(customers):
         print(f'{c["id"]}: {c["name"]} | {c["email"]} | {c["phone"]}')
     print()
 
+# Search for customers by name (case-insensitive match)
 
 def search_customers(customers):
     term = input("Search name: ").strip().lower()
@@ -48,6 +58,7 @@ def search_customers(customers):
             print(f'{c["id"]}: {c["name"]} | {c["email"]} | {c["phone"]}')
     print()
 
+# Add a new customer with a unique auto-incremented ID
 
 def add_customer(customers):
     name = input("Name: ").strip()
@@ -67,6 +78,7 @@ def add_customer(customers):
     save_customers(customers)
     print("Customer added.\n")
 
+# Main program loop: menu, user choices, and actions
 
 def main():
     customers = load_customers()
@@ -94,3 +106,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
